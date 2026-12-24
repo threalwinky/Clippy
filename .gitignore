@@ -1,0 +1,7 @@
+/target
+
+# Secrets
+github_key.txt
+*.key
+*.pem
+.env
