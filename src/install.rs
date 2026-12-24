@@ -56,6 +56,7 @@ pub fn install() -> Result<()> {
         println!("Bind this command to Super+V in your desktop's keyboard settings:\n  {command}");
     }
 
+    crate::app::stop()?;
     // Started in its own process group, so closing this terminal does not stop it.
     Command::new(&bin)
         .arg("daemon")
@@ -85,7 +86,8 @@ pub fn uninstall() -> Result<()> {
             println!("Removed {}", path.display());
         }
     }
-    println!("The daemon keeps running until you log out. History is kept in ~/.local/share/clippy-history");
+    crate::app::stop()?;
+    println!("Daemon stopped. History is kept in ~/.local/share/clippy-history");
     Ok(())
 }
 

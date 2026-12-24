@@ -21,6 +21,7 @@ use crate::ui::{Hit, Ui};
 
 pub const CMD_TOGGLE: u32 = 1;
 pub const CMD_CLEAR: u32 = 2;
+pub const CMD_QUIT: u32 = 3;
 
 /// How long to wait for the user to let go of keys (Super, Enter) before giving up.
 const KEY_WAIT: Duration = Duration::from_secs(3);
@@ -182,6 +183,24 @@ pub fn send(command: u32) -> Result<()> {
     Ok(())
 }
 
+/// Stops the running daemon, if any, and waits until it is gone.
+pub fn stop() -> Result<()> {
+    let (conn, _) = x11rb::connect(None).context("cannot connect to X11 (is DISPLAY set?)")?;
+    let atoms = Atoms::new(&conn)?.reply()?;
+    let running = || -> Result<bool> { Ok(conn.get_selection_owner(atoms.DAEMON)?.reply()?.owner != NONE) };
+    if !running()? {
+        return Ok(());
+    }
+    send(CMD_QUIT)?;
+    for _ in 0..100 {
+        if !running()? {
+            return Ok(());
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    bail!("the running daemon did not stop")
+}
+
 impl App<'_> {
     fn event_loop(&mut self) -> Result<()> {
         loop {
@@ -233,6 +252,7 @@ impl App<'_> {
                     self.store.clear()?;
                     self.refresh()?;
                 }
+                CMD_QUIT => std::process::exit(0),
                 _ => {}
             },
             Event::MappingNotify(_) => self.keymap = Keymap::load(self.conn)?,

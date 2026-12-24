@@ -135,7 +135,7 @@ impl Ui {
             .filter(|&i| match &self.items[i].preview {
                 _ if needle.is_empty() => true,
                 Preview::Text { folded, .. } => folded.contains(&needle),
-                Preview::Image { .. } => "hinh anh image".contains(&needle),
+                Preview::Image { .. } => "image".contains(&needle),
             })
             .collect();
         self.selected = self.selected.min(self.visible.len().saturating_sub(1));
@@ -268,7 +268,7 @@ impl Ui {
                 Row::Text(self.text_buffer(&short, 13.0, false, width, MAX_LINES, Align::Left))
             }
             Preview::Image { thumb, width: w, height: h } => {
-                let label = format!("Hình ảnh · {w}×{h}");
+                let label = format!("Image · {w}×{h}");
                 let full = Pixmap::decode_png(thumb).ok();
                 let pix = full.and_then(|full| {
                     let s = self.scale;
@@ -299,19 +299,19 @@ impl Ui {
         if self.hover == Some(Hit::Clear) {
             round_rect(&mut pix, s, clear, 6.0, CARD_ACTIVE, None);
         }
-        self.label(&mut pix, "Xóa tất cả", 12.0, false, MUTED, Area { y: clear.y + 5.0, ..clear }, Align::Center);
+        self.label(&mut pix, "Clear all", 12.0, false, MUTED, Area { y: clear.y + 5.0, ..clear }, Align::Center);
 
         let search = Area { x: MARGIN, y: 48.0, w: WIDTH - 2.0 * MARGIN, h: 36.0 };
         round_rect(&mut pix, s, search, 8.0, CARD, None);
         let (text, color) = if self.query.is_empty() {
-            ("Gõ để tìm kiếm…".to_owned(), MUTED)
+            ("Type to search…".to_owned(), MUTED)
         } else {
             (format!("{}▏", self.query), TEXT)
         };
         self.label(&mut pix, &text, 13.0, false, color, Area { x: search.x + 12.0, y: search.y + 9.0, w: search.w - 24.0, h: LINE }, Align::Left);
 
         if self.visible.is_empty() {
-            let text = if self.items.is_empty() { "Chưa có gì. Hãy copy thứ gì đó!" } else { "Không tìm thấy kết quả" };
+            let text = if self.items.is_empty() { "Nothing here yet. Copy something!" } else { "No results" };
             self.label(&mut pix, text, 13.0, false, MUTED, Area { x: MARGIN, y: 230.0, w: WIDTH - 2.0 * MARGIN, h: LINE }, Align::Center);
             return pix;
         }

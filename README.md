@@ -1,37 +1,37 @@
 # Clippy
 
-Lịch sử clipboard cho Linux (X11), giống `Windows + V` trên Windows. Viết bằng Rust, không cần GTK hay thư viện phát triển X11.
+Clipboard history for Linux (X11), like `Windows + V` on Windows. Written in Rust; needs no GTK or X11 development packages.
 
-## Cài đặt
+## Install
 
 ```bash
 cargo build --release
 ./target/release/clippy-history install
 ```
 
-Lệnh `install` không cần sudo. Nó chép app vào `~/.local/bin`, cho app tự chạy khi đăng nhập và gán phím `Super + V` (chỉ trên Cinnamon). Trên desktop khác, hãy tự gán phím tắt cho lệnh `~/.local/bin/clippy-history toggle`.
+No sudo needed. `install` copies the app to `~/.local/bin`, starts it at login and binds `Super + V` (Cinnamon only). On other desktops, bind a shortcut to `~/.local/bin/clippy-history toggle` yourself. Run it again to upgrade.
 
-Gỡ cài đặt: `~/.local/bin/clippy-history uninstall`
+To remove it: `~/.local/bin/clippy-history uninstall`
 
-## Phím tắt trong popup
+## Keys
 
-| Phím | Tác dụng |
+| Key | Action |
 | --- | --- |
-| Gõ chữ | Tìm kiếm, không cần dấu ("xin chao" tìm được "Xin chào") |
-| `↑` `↓` | Chọn mục |
-| `Enter` hoặc bấm chuột | Dán vào cửa sổ đang dùng |
-| `Ctrl + P` | Ghim / bỏ ghim |
-| `Delete` | Xóa mục |
-| `Esc` hoặc bấm ra ngoài | Đóng |
+| Type | Search, ignoring diacritics ("xin chao" finds "Xin chào") |
+| `↑` `↓` | Select an entry |
+| `Enter` or click | Paste into the current window |
+| `Ctrl + P` | Pin / unpin |
+| `Delete` | Delete the entry |
+| `Esc` or click outside | Close |
 
-## Dữ liệu
+## Data
 
-- Lưu tại `~/.local/share/clippy-history/history.db`, chỉ tài khoản của bạn đọc được, **không mã hóa**.
-- Giữ 100 mục gần nhất; mục đã ghim không bị xóa tự động.
-- Bỏ qua nội dung được trình quản lý mật khẩu đánh dấu (`x-kde-passwordManagerHint`). Mật khẩu copy từ app không đánh dấu vẫn bị lưu.
+- Stored in `~/.local/share/clippy-history/history.db`, readable only by you, **not encrypted**.
+- Keeps the latest 100 entries; pinned entries never expire.
+- Skips content that password managers mark as secret (`x-kde-passwordManagerHint`). Passwords copied from apps that do not mark them are saved.
 
-## Giới hạn
+## Limitations
 
-- Chỉ hỗ trợ X11, chưa hỗ trợ Wayland.
-- Copy file trong trình quản lý file chỉ lưu đường dẫn dạng text.
-- Ô tìm kiếm không nhận bộ gõ tiếng Việt; hãy gõ không dấu.
+- X11 only, no Wayland support yet.
+- Copying files in a file manager saves only their paths as text.
+- The search box does not work with input methods (IBus, Fcitx).
